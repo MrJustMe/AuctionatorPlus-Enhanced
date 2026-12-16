@@ -1,3 +1,9 @@
+[English](#english) | [Español](#español)
+
+---
+
+## English
+
 # Auctionator+ (WoTLK 3.3.5a) — v1.0
 
 Fork of **AuctionatorPlus (3.3.5a)** featuring expanded Spanish (`esES`) and base English (`enUS`) localizations, UI/visual refinements, and added window-management features. Other included languages remain untouched.
@@ -12,6 +18,8 @@ Fork of **AuctionatorPlus (3.3.5a)** featuring expanded Spanish (`esES`) and bas
 - **v1.0 Fork (ES/EN Localization, UI Refinements & Window Features):** Maintained as a community adaptation; all original IP rights belong to their respective authors.
 
 ---
+
+## Español
 
 # Auctionator+ (WoTLK 3.3.5a) — v1.0
 
