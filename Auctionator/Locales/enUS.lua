@@ -1,19 +1,20 @@
-function AtrBuildLTable_enUS ()
+function AtrBuildLTable_esES ()
 
 AtrL = {};
 
 AtrL["SCAN_EXPLANATION"] =  "<br/>"
-							.."Scanning the auction house builds a database of prices that Auctionator uses for two purposes: to display in item tooltips "
-							.."when you're away from the Auction House and to recommend a price when you're posting an item for which there are no other "
+							.."Scanning the auction house creates a database of prices that Auctionator uses for two purposes: to show in item tooltips "
+							.."when you are away from the Auction House, and to recommend a price when posting an item for which there are no other "
 							.."auctions at that moment."
 							.."<br/><br/>"
 
 							..""
-							.."If normal scanning causes problems, you can try |cFFff5555slow scanning|r instead.  Just hold down the Control key before clicking "
-							.."the Start Scanning button."
+							.."If the normal scan causes problems, you can try the |cFFff5555'Slow scan'|r instead. Simply hold down the |cFFff5555'Control'|r key before clicking"
+							.."the |cFFff5555'Start Scan'|r button."
 							.."<br/><br/>"
 							
-							.."It is recomended you reload the interface (by typing /reload) after scan."
+							.."It is recommended to reload the UI (by typing |cFFff5555'/reload'|r) in the chat after "
+							.."scanning."
 
 AtrL["%d of %d bought so far"] = ""
 AtrL["Active Items"] = ""
@@ -99,7 +100,7 @@ AtrL["Items added to database"] = ""
 AtrL["Items added:"] = ""
 AtrL["Items ignored"] = ""
 AtrL["Items ignored:"] = ""
-AtrL["Items in database:"] = ""
+AtrL["Items in the database:"] = ""
 AtrL["Items updated in database"] = ""
 AtrL["Items updated:"] = ""
 AtrL["Just Check Auctions"] = ""
@@ -110,6 +111,7 @@ AtrL["max. stacks of %d"] = ""
 AtrL["Minimum Quality Level"] = ""
 AtrL["Minimum quality level:"] = ""
 AtrL["More"] = ""
+AtrL["Options"] = ""
 
 AtrL["never"] = ""
 AtrL["Never"] = ""
@@ -119,6 +121,7 @@ AtrL["No current auctions found"] = ""
 AtrL["No current auctions found\n\n(related auctions shown)"] = ""
 AtrL["No current auctions with buyouts found"] = ""
 AtrL["None"] = ""
+AtrL["%d Hours"] = ""
 AtrL["Now"] = ""
 AtrL["Only include items in the scanning database that are this level or higher"] = ""
 AtrL["Other"] = ""
@@ -168,10 +171,11 @@ AtrL["stacks for:"] = ""
 AtrL["stacks of"] = ""
 AtrL["Start Scanning"] = ""
 AtrL["Starting Price"] = ""
-AtrL["Starting Price Discount"] = ""
+AtrL["Starting Price Discount"] = "Starting Price Discount\n"
 AtrL["Stop Checking"] = ""
 AtrL["Swedish translation courtesy of %s"] = ""
 AtrL["The latest information on Auctionator can be found at"] = ""
+AtrL["MoP disenchanting data courtesy of the Norganna's AddOns (the Auctioneer folks)"] = ""
 AtrL["There is a more recent version of Auctionator: VERSION"] = ""
 AtrL["tooltip configuration saved"] = ""
 AtrL["Total Price"] = ""
@@ -199,54 +203,159 @@ AtrL["You may have no more than\n\n%d items on a shopping list."] = ""
 AtrL["your auction on"] = ""
 AtrL["your most recent posting"] = ""
 AtrL["yours"] = ""
+AtrL["Spanish translation courtesy of %s"] = ""
 
 --Auctionator.lua
 --submenu: Buy
 AtrL["Select an item from the list on the left\n or type a search term above to start a scan.\n\n\nTip: use \"name\" for exact match"] = ""
 
-
 --AuctionatorConfig.lua
  AtrL["basic options saved"] = "" --109
 
 --submenu: Data reset
+AtrL["Clear Posting History"] = "Clear Posting History"
+AtrL["Clear Scanning History"] = "Clear Scanning History"
+AtrL["Clear Shopping Lists"] = "Clear Shopping Lists"
+AtrL["Clear Stacking Preferences"] = "Clear Stacking Preferences"
+AtrL["CLEAR_SCANNED_CONFIRM_NOTICE2"] = "This will clear the price history of all items\n"
+                                       .."for all your characters, even on other realms."
+AtrL["CLEAR_STACK_PREF_NOTICE2"] = "This will reset your default stack sizes when selling.\n"
+                                  .."It is a safe option."
+AtrL["CLEAR_POST_CONFIRM_NOTICE2"] = "This will clear saved data for items you posted\n"
+                                    .."for sale (shown in the 'Other' tab when scanning)."
+AtrL["CLEAR_SHOPLIST_NOTICE2"] = "If you spent a lot of time creating shopping lists,\n"
+                                .."you will have to recreate them from scratch."
+AtrL["Clear It!"] = "Clear It!"
+AtrL["Data reset"] = "Data reset"
+AtrL["DATA_RESET_EXPLANATION"] = "The functions below will help you clear data that\nAuctionator stores.\n"
+								.."In general, you will only need this if that\ndata becomes corrupted."
 
- AtrL["Clear Posting History"] = ""
- AtrL["CLEAR_SCANNED_CONFIRM_NOTICE2"] = "This will clear the pricing history for all items for all your \ncharacters - even characters on different servers."
- AtrL["Clear Scanning History"] = ""
- AtrL["Clear Shopping Lists"] = ""
- AtrL["CLEAR_STACK_PREF_NOTICE2"] = "This will clear all settings related to\n"
- 									.."item stack count on posting and revert\n"
- 									.."it back to the default.\n"
- 									.."This option is safe to use."
- AtrL["Clear Stacking Preferences"] = ""
-
-
- AtrL["CLEAR_POST_CONFIRM_NOTICE2"] = "This will clear the information that Auctionator keeps for all\n"
- 									.."items that you've posted - as shown on the \"Other\" tab after\n"
- 									.."you scan for an item that you've sold in the past."
-
- AtrL["CLEAR_SHOPLIST_NOTICE2"]	= "If you put a lot of time into constructing detailed shopping lists,\n"
- 								.."this will require you to build them all over again."
- AtrL["Clear It!"] = ""
- AtrL["Data reset"] = ""
- AtrL["DATA_RESET_EXPLANATION"] =	"The features below will help you clear out data that Auctionator stores.\n"
- 									.."Typically you would only need this in the event that that data gets corrupted"
-
---submenu: Shopping Lists
- AtrL["Delete"] = ""
- AtrL["Edit"] = ""
- AtrL["Export"] = ""
- AtrL["Import"] = ""
- AtrL["Name for your new shopping list"] = ""
- AtrL["New"] = ""
- AtrL["New name for this list"] = ""
- AtrL["New Shopping List"] = ""
- AtrL["Really delete the shopping list?%s"] = ""
- AtrL["Rename"] = ""
- AtrL["Shopping Lists"] = ""
- AtrL["SHPLIST_EDIT_EXPLANATION"] = "You can edit the list above manually\nor you can drag item into this window and use \"+\" button"
+--submenu: Shopping lists
+AtrL["Delete"] = ""
+AtrL["Edit"] = ""
+AtrL["Export"] = ""
+AtrL["Import"] = ""
+AtrL["Name for your new shopping list"] = ""
+AtrL["New"] = ""
+AtrL["New name for this list"] = ""
+AtrL["New Shopping List"] = ""
+AtrL["Really delete the shopping list?%s"] = ""
+AtrL["Rename"] = ""
+AtrL["Shopping Lists"] = ""
+--AtrL["SHPLIST_EDIT_EXPLANATION"] = "You can type or edit the list above manually |cff0055ffor drag an item \ninto this window and use the|r |cffff0000[+]|r |cff0055ffbutton to add them to your shopping list|r"
+AtrL["SHPLIST_EDIT_EXPLANATION"] = "You can type or edit the list above manually |cffff7f00or drag an item \ninto this window and use the|r |cffff0000[+]|r |cffff7f00button to add them to your shopping list|r"
 
 --submenu: Database
- AtrL["Database"] = ""
-end
+AtrL["Database"] = ""
 
+
+--Lost or missing keys
+--Basic options
+AtrL["Basic Options"] = ""
+AtrL["Enable alt-key shortcut"] = ""
+AtrL["Automatically open all bags"] = ""
+AtrL["Show Starting Price on the Sell Tab"] = ""
+AtrL["Default Auction Duration"] = ""
+
+--Pop-up descriptions
+AtrL["Show vendor prices in tooltips"] = ""
+AtrL["Show auction house prices in tooltips"] = ""
+AtrL["Show disenchant prices in tooltips"] = ""
+
+--Undercutting
+AtrL["Undercutting"] = ""
+
+--Sales
+AtrL["Selling"] = ""
+AtrL["Configure how you typically like to sell the items listed below."] = ""
+
+--Database
+AtrL["Auctionator memory usage:"] = ""
+AtrL["%6d items"] = ""
+
+AtrL["On start-up delete historical prices older than:"] = ""
+AtrL["days"] = ""
+
+--Credits
+AtrL["Chinese/Taiwan translation courtesy of %s"] = ""
+
+
+--Lost or missing keys (parte 2)
+--Buy
+AtrL["Add Item"] = ""
+AtrL["Remove Item"] = ""
+AtrL["Search for All Items"] = ""
+AtrL["Manage Shopping Lists"] = ""
+AtrL["Select multiple shopping lists by holding down the control key while clicking"] = ""
+AtrL["Editing list:"] = ""
+AtrL["Paste the previously exported text into the text area above."] = ""
+AtrL["Click Select All, type Ctrl-C to copy the text and then paste into any text document."] = ""
+AtrL["Select All"] = ""
+AtrL["Items owned:"] = ""
+AtrL["none available"] = ""
+AtrL["Date"] = ""
+AtrL["Today"] = ""
+AtrL["Yesterday"] = ""
+
+--Adavanced Search
+AtrL["Advanced Search"] = ""
+AtrL["Search For"] = ""
+AtrL["Rarity"] = ""
+AtrL["Poor"] = ""
+AtrL["Subcategory"] = ""
+AtrL["Level Range"] = ""
+AtrL["Item Level Range"] = ""
+AtrL["Error getting itemClass from menu"] = ""
+
+--Options
+AtrL["Are you sure you want to clear your shopping lists?"] = ""
+AtrL["Are you sure you want to clear the posting history?"] = ""
+AtrL["Are you sure you want to clear your stacking preferences?"] = ""
+AtrL["Are you sure you want to clear the scanned prices database?"] = ""
+
+--About
+AtrL["About"] = "Acerca de"
+AtrL["Author:  Zirco (Thunderhorn US)"] = "Autor:  Zirco (Thunderhorn US)"
+AtrL["Scanning auctions for %s%s"] = "Buscando subastas para %s%s"
+AtrL[": page %d of %.0f"] = ": página %d de %.0f"
+AtrL["Scanning auctions: page %d of %.0f"] = "Buscando subastas: página %d de %.0f"
+AtrL["About Auctionator"] = "Acerca de Auctionator"
+
+--Full Scan
+AtrL["Items in database:"] = ""
+AtrL["Slow scan"] = ""
+AtrL["Warning:"] = ""
+AtrL["Blizzard server failed to return all items: "] = ""
+AtrL["You might want to try slow scanning."] = ""
+AtrL["The first part of this compound\n\nsearch is not a valid category."] = ""
+
+--Date configuration
+AtrL["Sunday"] = ""
+AtrL["Monday"] = ""
+AtrL["Tuesday"] = ""
+AtrL["Wednesday"] = ""
+AtrL["Thursday"] = ""
+AtrL["Friday"] = ""
+AtrL["Saturday"] = ""
+
+AtrL["January"] = ""
+AtrL["February"] = ""
+AtrL["March"] = ""
+AtrL["April"] = ""
+AtrL["May"] = ""
+AtrL["June"] = ""
+AtrL["July"] = ""
+AtrL["August"] = ""
+AtrL["September"] = ""
+AtrL["October"] = ""
+AtrL["November"] = ""
+AtrL["December"] = ""
+
+AtrL["AM"] = "AM"
+AtrL["PM"] = "PM"
+AtrL["%s, %s %d"] = "%1$s, %3$d de %2$s"
+AtrL["%s, %s %d at %02d:%02d %s"] = "%1$s, %3$d de %2$s a las %4$02d:%5$02d %6$s"
+--
+AtrL["%s %d"] = "%2$d de %1$s"
+AtrL["%s %d at %02d:%02d %s"] = "%2$d de %1$s a las %3$02d:%4$02d %5$s"
+end
