@@ -1583,8 +1583,11 @@ function Atr_BuildSortedScanHistoryList (itemName)
 					currentPane.sortedHist[n].whenText = ZT("Today");
 				elseif (day == todayScanDay - 1) then
 					currentPane.sortedHist[n].whenText = ZT("Yesterday");
-				else
-					currentPane.sortedHist[n].whenText = date("%A, %B %d", when);
+else
+					local d = date("*t", when);
+					local wdayName = ZT(ATR_WEEKDAYS[d.wday] or "");
+					local monthName = ZT(ATR_MONTHS[d.month] or "");
+					currentPane.sortedHist[n].whenText = string.format(ZT("%s, %s %d"), wdayName, monthName, d.day);
 				end
 				
 				n = n + 1;

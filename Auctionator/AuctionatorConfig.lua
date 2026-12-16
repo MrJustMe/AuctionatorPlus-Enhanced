@@ -77,7 +77,7 @@ function Atr_SetupOptionsFrame()
 	local expText = "<html><body>"
 					.."<p>"..ZT("The latest information on Auctionator can be found at").." auctionator-addon.com.".."</p>"
 					.."<p><br/>"
-					.."MoP disenchanting data courtesy of the Norganna's AddOns (the Auctioneer folks)"
+					..ZT("MoP disenchanting data courtesy of the Norganna's AddOns (the Auctioneer folks)")
 					.."</p>"
 					.."<p><br/>"
 					.."|cffaaaaaa"..string.format (ZT("German translation courtesy of %s"),  "|rCkaotik").."<br/>"
@@ -216,6 +216,7 @@ function Atr_Opt_TipsShift_OnShow(self)
 
 	UIDropDownMenu_Initialize		(self, Atr_tipsShiftDD_Initialize);
 	UIDropDownMenu_SetSelectedValue	(self, AUCTIONATOR_SHIFT_TIPS);
+	UIDropDownMenu_SetWidth			(self, 175, 5);
 	UIDropDownMenu_JustifyText		(self, "LEFT");
 end
 
@@ -1180,7 +1181,7 @@ function Atr_OnClick_ShpList_Edit()
 
 	Atr_ShpList_Explanation:SetText(ZT("SHPLIST_EDIT_EXPLANATION"))
 	
-	Atr_ShpList_Edit_Name:SetText("Editing list: " .. slist.name)
+	Atr_ShpList_Edit_Name:SetText(ZT("Editing list:") .. " " .. slist.name)
 	
 	-- [Shoplist editbox]
 	Atr_ShpList_Edit_TXTBOX_List:SetSpacing(3)
@@ -1250,9 +1251,9 @@ function Atr_OnClick_ShpList_Import()
 	Atr_ShpList_Import_BTN_SelectAll:Hide()
 	Atr_ShpList_Import_BTN_Save:Show()
 	
-	Atr_ShpList_Explanation:SetText("Paste text that was previously exported into the text area to the left.")
+	Atr_ShpList_Explanation:SetText(ZT("Paste the previously exported text into the text area above."))
 	
-	Atr_ShpList_Edit_Name:SetText("Import")
+	Atr_ShpList_Edit_Name:SetText(ZT("Import"))
 	
 	Atr_ShpList_Edit_TXTBOX_List:SetText("")
 	Atr_ShpList_Edit_TXTBOX_List:SetSpacing(3)
@@ -1265,7 +1266,6 @@ function Atr_OnClick_ShpList_Import()
 	Atr_Shplist_Edit_BTN_Add:Hide()
 
 end
-
 -----------------------------------------
 
 function Atr_ShpList_Edit_ImportSave()
@@ -1432,9 +1432,9 @@ function Atr_OnClick_ShpList_Export(self)
 	Atr_ShpList_Import_BTN_SelectAll:Show()
 	Atr_ShpList_Import_BTN_Save:Hide()
 
-	Atr_ShpList_Explanation:SetText("Click Select All, type Ctrl-C to copy the text and then paste into any text document.")
+	Atr_ShpList_Explanation:SetText(ZT("Click Select All, type Ctrl-C to copy the text and then paste into any text document."))
 	
-	Atr_ShpList_Edit_Name:SetText("Export")
+	Atr_ShpList_Edit_Name:SetText(ZT("Export"))
 	
 	Atr_ShpList_Edit_TXTBOX_List:SetSpacing(3)
 	Atr_ShpList_Edit_TXTBOX_List:SetPoint ("TOPLEFT", 0, -20)
@@ -1469,7 +1469,6 @@ function Atr_AddToShoppingListEdit()
         end
     end
 end
-
 -- Drag'n'drop handler. Does SetText(framename) on item drag
 function Atr_ShplistInput_OnReceiveDrag(framename)
     local type, id, link = GetCursorInfo()

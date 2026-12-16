@@ -565,7 +565,10 @@ end
 
 function Atr_MngSLists_OnClick ()
 
-	InterfaceOptionsFrame_OpenToCategory ("Shopping Lists");
+--	InterfaceOptionsFrame_OpenToCategory ("Shopping Lists");
+
+	InterfaceOptionsFrame_OpenToCategory (ZT("Shopping Lists"));
+	InterfaceOptionsFrame_OpenToCategory (ZT("Shopping Lists"));
 
 	local slist
 	
@@ -795,12 +798,12 @@ end
 
 function Atr_ASDD_Rarity_Initialize (self)
 
-	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "-------" , "-------" , Atr_ASDD_Rarity_OnClick);
-	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "Poor"	 , "Poor"	 , Atr_ASDD_Rarity_OnClick);
-	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "Common"	 , "Common"  , Atr_ASDD_Rarity_OnClick);
-	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "Uncommon", "Uncommon", Atr_ASDD_Rarity_OnClick);
-	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "Rare"	 , "Rare"	 , Atr_ASDD_Rarity_OnClick);
-	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "Epic"	 , "Epic"    , Atr_ASDD_Rarity_OnClick);
+	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, "-------"	 , "-------" , Atr_ASDD_Rarity_OnClick);
+	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, ZT("Poor")	 , "Poor"	 , Atr_ASDD_Rarity_OnClick);
+	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, ZT("Common")	 , "Common"  , Atr_ASDD_Rarity_OnClick);
+	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, ZT("Uncommon"), "Uncommon", Atr_ASDD_Rarity_OnClick);
+	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, ZT("Rare")	 , "Rare"	 , Atr_ASDD_Rarity_OnClick);
+	Atr_Dropdown_AddPick (Atr_ASDD_Rarity, ZT("Epic")	 , "Epic"    , Atr_ASDD_Rarity_OnClick);
 	
 end
 
@@ -817,6 +820,7 @@ end
 
 function Atr_ASDD_Class_OnShow (self)
 
+	UIDropDownMenu_SetWidth			(self, 155);
 	UIDropDownMenu_Initialize		(self, Atr_ASDD_Class_Initialize);
 	UIDropDownMenu_SetSelectedValue	(self, 0);
 end
@@ -828,7 +832,7 @@ function Atr_ASDD_Class_Initialize (self)
 	local itemClasses = Atr_GetAuctionClasses();
 	local n;
 	
-	Atr_Dropdown_AddPick (Atr_ASDD_Subclass, "-------", 0);
+	Atr_Dropdown_AddPick (self, "-------", 0);
 
 	if (#itemClasses > 0) then
 		local text;
@@ -855,6 +859,7 @@ end
 
 function Atr_ASDD_Subclass_OnShow (self)
 
+	UIDropDownMenu_SetWidth			(self, 175);
 	UIDropDownMenu_Initialize		(self, Atr_ASDD_Subclass_Initialize);
 	UIDropDownMenu_SetSelectedValue (self, 0);
 end
@@ -922,10 +927,22 @@ function Atr_Adv_Search_Do()
 
 	local itemRarity = UIDropDownMenu_GetSelectedValue (Atr_ASDD_Rarity)
 	if (zc.StringContains(itemRarity, "-")) then itemRarity = nil end
-	
 
 	local itemClass		= UIDropDownMenu_GetSelectedValue (Atr_ASDD_Class);
 	local itemSublass	= UIDropDownMenu_GetSelectedValue (Atr_ASDD_Subclass);
+
+	local minLevel		= Atr_AS_Minlevel:GetNumber ();
+	local maxLevel		= Atr_AS_Maxlevel:GetNumber ();
+	local text			= Atr_AS_Searchtext:GetText() or "";
+
+	if (itemClass == nil or itemClass == 0) then
+		if (text ~= "") then
+			Atr_SetSearchText(text);
+			Atr_Search_Onclick();
+		end
+		Atr_Adv_Search_Dialog:Hide();
+		return;
+	end
 
 	local itemClassList		= Atr_GetAuctionClasses();
 	local itemSubclassList	= Atr_GetAuctionSubclasses(itemClass);
@@ -941,10 +958,6 @@ function Atr_Adv_Search_Do()
 	if (itemSublass > 0) then
 		searchText = searchText.."/"..itemSubclassList[itemSublass];
 	end
-	
-	local minLevel		= Atr_AS_Minlevel:GetNumber ();
-	local maxLevel		= Atr_AS_Maxlevel:GetNumber ();
-	local text			= Atr_AS_Searchtext:GetText();
 
 	if (maxLevel > 0 and minLevel == 0) then
 		minLevel = 1;

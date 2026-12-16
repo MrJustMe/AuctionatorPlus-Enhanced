@@ -49,6 +49,21 @@ local gGetAllSuccess
 
 -----------------------------------------
 
+local function Atr_FormatScanDate(timestamp)
+	local d = date("*t", timestamp)
+	local wdayName = ZT(ATR_WEEKDAYS[d.wday] or "")
+	local monthName = ZT(ATR_MONTHS[d.month] or "")
+	local hour12 = d.hour % 12
+	if (hour12 == 0) then
+		hour12 = 12
+	end
+	local ampm = (d.hour >= 12) and ZT("PM") or ZT("AM")
+
+	return string.format(ZT("%s, %s %d at %02d:%02d %s"), wdayName, monthName, d.day, hour12, d.min, ampm)
+end
+
+-----------------------------------------
+
 function Atr_FullScanStart()
 
 	local canStart = gCanQueryAll
@@ -104,10 +119,10 @@ function Atr_FullScanFrameIdle()
 		gDoSlowScan = IsControlKeyDown()
 
 		if (gDoSlowScan) then
-			Atr_FullScanStartButton:SetText ("Slow scan")
+			Atr_FullScanStartButton:SetText (ZT("Slow scan"))
 			Atr_FullScanStartButton:Enable();
 		else
-			Atr_FullScanStartButton:SetText ("Start Scanning")
+			Atr_FullScanStartButton:SetText (ZT("Start Scanning"))
 			if (gCanQueryAll) then
 				Atr_FullScanStartButton:Enable();
 			else
@@ -118,6 +133,7 @@ function Atr_FullScanFrameIdle()
 		return false;
 	end
 	
+	
 	-- processing stuff --
 
 	if (gAtr_FullScanState == ATR_FS_ANALYZING and not gDoSlowScan) then
@@ -127,7 +143,6 @@ function Atr_FullScanFrameIdle()
 	local statusText;
 
 	if (gAtr_FullScanState == ATR_FS_SLOW_QUERY_NEEDED and CanSendAuctionQuery()) then
-	--QueryAuctionItems ("", nil, nil, 0, 0, 0, gSlowScanPage, 0, nil)
 		QueryAuctionItems ("", nil, nil, 0, 0, 0, gSlowScanPage, false, -1)
 		gAtr_FullScanState = ATR_FS_SLOW_QUERY_SENT
 		if (gSlowScanTotalPages) then
@@ -138,7 +153,7 @@ function Atr_FullScanFrameIdle()
 	if (gAtr_FullScanState == ATR_FS_STARTED)		then	statusText = "Waiting for auction data..."		end
 	if (gAtr_FullScanState == ATR_FS_UPDATING_DB)	then	statusText = "Updating database."			end
 	if (gAtr_FullScanState == ATR_FS_CLEANING_UP)	then	statusText = "Scan complete!"				end
-	if (gAtr_FullScanState == ATR_FS_ANALYZING) 	then	--statusText = "Analyzing data"				end
+	if (gAtr_FullScanState == ATR_FS_ANALYZING) 	then
 		statusText = "Analyzing data...";
 		if (gFullScanPosition ~= nil and gGetAllNumBatchAuctions ~= nil) then
 			statusText = statusText..string.format(" %i out of %i chunks", gFullScanPosition / 1000, gGetAllNumBatchAuctions / 1000)
@@ -194,8 +209,6 @@ function Atr_FullScanAnalyze()
 	if (gDoSlowScan) then
 		gFullScanPosition = 1
 		gSlowScanTotalPages = math.floor (totalAuctions / 50) + 1
-		
-		--zz ("gSlowScanPage:", gSlowScanPage+1, " of ", gSlowScanTotalPages)
 
 		if (numBatchAuctions == 0) then		-- slow scan done
 			Atr_FullScanUpdateDB();
@@ -205,13 +218,11 @@ function Atr_FullScanAnalyze()
 	
 	local dataIsGood = true
 
-	-- local name, texture, count, quality, canUse, level, huh, minBid, minIncrement, buyoutPrice, bidAmount, highBidder, bidderFullName, owner, ownerFullName, saleStatus
 	local name, count, quality, buyoutPrice, owner
 
 	if (numBatchAuctions > 0) then
 		for x = gFullScanPosition, numBatchAuctions do
 
-			--name, texture, count, quality, canUse, level, huh, minBid, minIncrement, buyoutPrice, bidAmount, highBidder, bidderFullName, owner, ownerFullName, saleStatus   = GetAuctionItemInfo("list", x);
 			name, _, count, quality, _, _, _, _, buyoutPrice, _, _, owner  = GetAuctionItemInfo("list", x)
 
 			gNumScanned = gNumScanned + 1
@@ -225,16 +236,12 @@ function Atr_FullScanAnalyze()
 				
 				if (AUCTIONATOR_DC_PAUSE and AUCTIONATOR_DC_PAUSE > 0) then
 					for k = 1, AUCTIONATOR_DC_PAUSE do
-						k = 3; --math.acos (math.cos (47));
+						k = 3;
 					end
 				end
 			end
 			
 			-----------------------
-			
---			if (itemLink == nil) then
---				gFSNumNullItemLinks = gFSNumNullItemLinks + 1;
---			end
 			
 			if (name == nil) then
 				gFSNumNullItemNames = gFSNumNullItemNames + 1;
@@ -403,8 +410,6 @@ function Atr_ShowFullScanFrame()
 					.."</body></html>"
 					;
 
-
-
 	Atr_FullScanHTML:SetText (expText);
 	Atr_FullScanHTML:SetSpacing (3);
 end
@@ -413,13 +418,26 @@ end
 
 function Atr_UpdateFullScanFrame()
 
+	Atr_FullScanNextLabel:SetWidth(0);
+	Atr_FullScanNextLabel:SetText(ZT("Next scan allowed:"));
+
+	Atr_FullScanDBwhenLabel:SetWidth(0);
+	Atr_FullScanDBwhenLabel:SetText(ZT("Last scan:"));
+
+	Atr_FullScanDBsizeLabel:SetWidth(0);
+	Atr_FullScanDBsizeLabel:SetText(ZT("Items in database:"));
+
 	Atr_FullScanDBsize:SetText (Atr_GetDBsize());
+	Atr_FullScanDBsize:ClearAllPoints();
+	Atr_FullScanDBsize:SetPoint("LEFT", Atr_FullScanDBsizeLabel, "RIGHT", 8, 0);
 	
 	if (AUCTIONATOR_LAST_SCAN_TIME) then
-		Atr_FullScanDBwhen:SetText (date ("%A, %B %d at %I:%M %p", AUCTIONATOR_LAST_SCAN_TIME));
+		Atr_FullScanDBwhen:SetText (Atr_FormatScanDate(AUCTIONATOR_LAST_SCAN_TIME));
 	else
 		Atr_FullScanDBwhen:SetText (ZT("Never"));
 	end
+	Atr_FullScanDBwhen:ClearAllPoints();
+	Atr_FullScanDBwhen:SetPoint("LEFT", Atr_FullScanDBwhenLabel, "RIGHT", 8, 0);
 
 	_, gCanQueryAll = CanSendAuctionQuery();
 
@@ -448,6 +466,9 @@ function Atr_UpdateFullScanFrame()
 			Atr_FullScanNext:SetText (ZT("unknown"));
 		end
 	end
+
+	Atr_FullScanNext:ClearAllPoints();
+	Atr_FullScanNext:SetPoint("LEFT", Atr_FullScanNextLabel, "RIGHT", 8, 0);
 end
 
 -----------------------------------------
@@ -505,10 +526,9 @@ function Atr_FullScanMoreDetails ()
 
 	if (not gGetAllSuccess) then
 		zc.msg (" ");
-		zc.msg_anm ("|cffff3333Warning:|r Blizzard server failed to return all items: ", gGetAllTotalAuctions, gGetAllNumBatchAuctions);
-		zc.msg_anm ("You might want to try slow scanning.");
+		zc.msg_anm ("|cffff3333"..ZT("Warning:").."|r "..ZT("Blizzard server failed to return all items: "), gGetAllTotalAuctions, gGetAllNumBatchAuctions);
+		zc.msg_anm (ZT("You might want to try slow scanning."));
 	end
-		
+
 	zc.msg (" ");
 end
-

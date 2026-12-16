@@ -137,7 +137,34 @@ ATR_SK_GEMS_UNCUT	= "*_gemsuncut";
 ATR_SK_ITEM_ENH		= "*_itemenh";
 ATR_SK_POT_ELIX		= "*_potelix";
 ATR_SK_FLASKS		= "*_flasks";
-ATR_SK_HERBS		= "*_herbs";     
+ATR_SK_HERBS		= "*_herbs";
+
+-----------------------------------------
+
+ATR_WEEKDAYS = {
+	[1] = "Sunday",
+	[2] = "Monday",
+	[3] = "Tuesday",
+	[4] = "Wednesday",
+	[5] = "Thursday",
+	[6] = "Friday",
+	[7] = "Saturday",
+}
+
+ATR_MONTHS = {
+	[1]  = "January",
+	[2]  = "February",
+	[3]  = "March",
+	[4]  = "April",
+	[5]  = "May",
+	[6]  = "June",
+	[7]  = "July",
+	[8]  = "August",
+	[9]  = "September",
+	[10] = "October",
+	[11] = "November",
+	[12] = "December",
+} 
 
 -----------------------------------------
 
@@ -1684,7 +1711,7 @@ function Atr_CreateAuction_OnClick ()
 	Atr_StackPriceText:SetText (ZT("Buyout Price"));
 	Atr_ItemPriceText:Hide();
 	Atr_ItemPrice:Hide();
-	Atr_ItemsOwned_Text:SetText ("Items owned: 0");
+	Atr_ItemsOwned_Text:SetText (ZT("Items owned:").." 0");
 	gCurrentPane.totalItems = 0
 	gCurrentPane.fullStackSize = 0
 	Atr_Batch_MaxAuctions_Text:SetText (ZT("max")..": 0");
@@ -3021,7 +3048,7 @@ function Atr_OnNewAuctionUpdate()
 	
 	
 	
-	Atr_ItemsOwned_Text:SetText ("Items owned: "..gSellPane.totalItems);
+	Atr_ItemsOwned_Text:SetText (ZT("Items owned:").." "..gSellPane.totalItems);
 	
 	local maxAuctions = 1;
 	if gSellPane.totalItems > prefStackSize then
@@ -3155,7 +3182,8 @@ function Atr_UpdateUI_SellPane (needsUpdate)
 				MoneyInputFrame_SetCopper (Atr_StackPrice,  itemPrice * Atr_StackSize());
 			end
 
-			Atr_StartingPriceDiscountText:SetText (ZT("Starting Price Discount")..":  "..AUCTIONATOR_SAVEDVARS.STARTING_DISCOUNT.."%");
+			--Atr_StartingPriceDiscountText:SetText (ZT("Starting Price Discount")..":  "..AUCTIONATOR_SAVEDVARS.STARTING_DISCOUNT.."%");
+			Atr_StartingPriceDiscountText:SetText (ZT("Starting Price Discount")..AUCTIONATOR_SAVEDVARS.STARTING_DISCOUNT.."%");
 			
 			if (Atr_Batch_NumAuctions:GetNumber() < 2) then
 				Atr_Batch_Stacksize_Text:SetText (ZT("stack of"));
@@ -3178,7 +3206,7 @@ function Atr_UpdateUI_SellPane (needsUpdate)
 
 			Atr_SetTextureButtonByTexture ("Atr_SellControls_Tex", Atr_StackSize(), auctionTexture);
 	
-			Atr_ItemsOwned_Text:SetText ("Items owned: "..gCurrentPane.totalItems);
+			Atr_ItemsOwned_Text:SetText (ZT("Items owned:").." "..gCurrentPane.totalItems);
 						
 			Atr_SetDepositText();
 				
@@ -3568,15 +3596,22 @@ function Atr_BuildPostHistText(data)
 	if (data.type == "hy") then
 		return ZT("average of your auctions for").." "..whentime.year;
 	elseif (data.type == "hm") then
+		local monthName = ZT(ATR_MONTHS[whentime.month] or "");
 		if (nowtime.year == whentime.year) then
-			return ZT("average of your auctions for").." "..date("%B", when);
+			return ZT("average of your auctions for").." "..monthName;
 		else
-			return ZT("average of your auctions for").." "..date("%B %Y", when);
+			return ZT("average of your auctions for").." "..string.format(ZT("%s %d"), monthName, whentime.year);
 		end
 	elseif (data.type == "hd") then
 		return ZT("average of your auctions for").." "..monthDay(whentime);
 	else
-		return ZT("your auction on").." "..monthDay(whentime)..date(" at %I:%M %p", when);
+		local hour12 = whentime.hour % 12;
+		if (hour12 == 0) then
+			hour12 = 12;
+		end
+		local ampm = (whentime.hour >= 12) and ZT("PM") or ZT("AM");
+		local monthName = ZT(ATR_MONTHS[whentime.month] or "");
+		return ZT("your auction on").." "..string.format(ZT("%s %d at %02d:%02d %s"), monthName, whentime.day, hour12, whentime.min, ampm);
 	end
 end
 
@@ -3584,11 +3619,8 @@ end
 
 function monthDay (when)
 
-	local t = time(when);
-
-	local s = date("%b ", t);
-
-	return s..when.day;
+	local monthName = ZT(ATR_MONTHS[when.month] or "");
+	return string.format(ZT("%s %d"), monthName, when.day);
 
 end
 
@@ -5308,3 +5340,83 @@ function FromTightTime(tt)
 
 end
 
+-- Snippet Lua para la ventana de Interfaz (InterfaceOptionsFrame)
+local atr_ifaceHook = CreateFrame("Frame")
+atr_ifaceHook:RegisterEvent("PLAYER_LOGIN")
+atr_ifaceHook:SetScript("OnEvent", function()
+	if Atr_ShpList_Edit_Frame then
+		local hasEdit = false
+		for _, v in ipairs(UISpecialFrames) do
+			if v == "Atr_ShpList_Edit_Frame" then hasEdit = true break end
+		end
+		if not hasEdit then
+			tinsert(UISpecialFrames, "Atr_ShpList_Edit_Frame")
+		end
+	end
+
+	if not InterfaceOptionsFrame then return end
+
+	local hasIface = false
+	for _, v in ipairs(UISpecialFrames) do
+		if v == "InterfaceOptionsFrame" then hasIface = true break end
+	end
+	if not hasIface then
+		tinsert(UISpecialFrames, "InterfaceOptionsFrame")
+	end
+
+	InterfaceOptionsFrame:SetSize(820, 425)
+	InterfaceOptionsFrame:SetMovable(true)
+	InterfaceOptionsFrame:EnableMouse(true)
+	InterfaceOptionsFrame:RegisterForDrag("LeftButton")
+	InterfaceOptionsFrame:SetScript("OnDragStart", function(self)
+		self:StartMoving()
+	end)
+	InterfaceOptionsFrame:SetScript("OnDragStop", function(self)
+		self:StopMovingOrSizing()
+	end)
+	InterfaceOptionsFrame:SetBackdrop({
+		bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
+		edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+		tile = true,
+		tileSize = 16,
+		edgeSize = 12,
+		insets = { left = 4, right = 4, top = 4, bottom = 4 },
+	})
+	InterfaceOptionsFrame:SetBackdropColor(0.12, 0.12, 0.13, 0.95)
+	InterfaceOptionsFrame:SetBackdropBorderColor(0.55, 0.55, 0.58, 1)
+
+	local function AjustarMarcosInterfaz(self)
+		local bottomMargin = 48
+
+		if InterfaceOptionsFramePanelContainer then
+			InterfaceOptionsFramePanelContainer:ClearAllPoints()
+			InterfaceOptionsFramePanelContainer:SetPoint("TOPLEFT", self, "TOPLEFT", 215, -48)
+			InterfaceOptionsFramePanelContainer:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", -16, bottomMargin)
+		end
+
+		if InterfaceOptionsFrameAddOns then
+			InterfaceOptionsFrameAddOns:ClearAllPoints()
+			InterfaceOptionsFrameAddOns:SetPoint("TOPLEFT", self, "TOPLEFT", 18, -48)
+			InterfaceOptionsFrameAddOns:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 18, bottomMargin)
+		end
+
+		if InterfaceOptionsFrameCategories then
+			InterfaceOptionsFrameCategories:ClearAllPoints()
+			InterfaceOptionsFrameCategories:SetPoint("TOPLEFT", self, "TOPLEFT", 18, -48)
+			InterfaceOptionsFrameCategories:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 18, bottomMargin)
+		end
+
+		local btnDefaults = InterfaceOptionsFrameDefaults or InterfaceOptionsFrameDefaultsButton
+		if btnDefaults then
+			btnDefaults:ClearAllPoints()
+			if InterfaceOptionsFrameOkay then
+				btnDefaults:SetPoint("RIGHT", InterfaceOptionsFrameOkay, "LEFT", -8, 0)
+			else
+				btnDefaults:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", -240, 14)
+			end
+		end
+	end
+
+	InterfaceOptionsFrame:HookScript("OnShow", AjustarMarcosInterfaz)
+	AjustarMarcosInterfaz(InterfaceOptionsFrame)
+end)

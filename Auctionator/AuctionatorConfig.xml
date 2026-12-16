@@ -165,21 +165,21 @@
 					<CheckButton name="Atr_RB_S" inherits="UIRadioButtonTemplate">
 						<Anchors><Anchor point="LEFT" relativeTo="Atr_RB_NText" relativePoint="RIGHT"><Offset><AbsDimension x="20" y="0"/></Offset></Anchor></Anchors>
 						<Scripts>
-							<OnLoad> _G[self:GetName().."Text"]:SetFormattedText(FORMATED_HOURS, 12); </OnLoad>
+							<OnLoad> _G[self:GetName().."Text"]:SetFormattedText(ZT("%d Hours"), 12); </OnLoad>
 							<OnClick> Atr_SetDurationOptionRB (self:GetName()); </OnClick>
 						</Scripts>
 					</CheckButton>
 					<CheckButton name="Atr_RB_M" inherits="UIRadioButtonTemplate">
 						<Anchors><Anchor point="LEFT" relativeTo="Atr_RB_SText" relativePoint="RIGHT"><Offset><AbsDimension x="20" y="0"/></Offset></Anchor></Anchors>
 						<Scripts>
-							<OnLoad> _G[self:GetName().."Text"]:SetFormattedText(FORMATED_HOURS, 24); </OnLoad>
+							<OnLoad> _G[self:GetName().."Text"]:SetFormattedText(ZT("%d Hours"), 24); </OnLoad>
 							<OnClick> Atr_SetDurationOptionRB (self:GetName()); </OnClick>
 						</Scripts>
 					</CheckButton>
 					<CheckButton name="Atr_RB_L" inherits="UIRadioButtonTemplate">
 						<Anchors><Anchor point="LEFT" relativeTo="Atr_RB_MText" relativePoint="RIGHT"><Offset><AbsDimension x="20" y="0"/></Offset></Anchor></Anchors>
 						<Scripts>
-							<OnLoad> _G[self:GetName().."Text"]:SetFormattedText(FORMATED_HOURS, 48); </OnLoad>
+							<OnLoad> _G[self:GetName().."Text"]:SetFormattedText(ZT("%d Hours"), 48); </OnLoad>
 							<OnClick> Atr_SetDurationOptionRB (self:GetName()); </OnClick>
 						</Scripts>
 					</CheckButton>
@@ -276,7 +276,7 @@
 		</Frames>
 	</Frame>
 
-   <!-- Template for one line of the Undercutting Configuration screen --> 
+<!-- Template for one line of the Undercutting Configuration screen --> 
 
 	
 	<Frame name="AuctionatorUCTemplate" virtual="true" hidden="true">
@@ -316,10 +316,10 @@
 					<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="165" y="-63"/></Offset></Anchor></Anchors>
 				</FontString>
 				<FontString inherits="GameFontNormal" text="Starting Price Discount">
-					<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="25" y="-290"/></Offset></Anchor></Anchors>
+					<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="25" y="-262"/></Offset></Anchor></Anchors>
 				</FontString>
 				<FontString inherits="GameFontHighlight" text="percent">
-					<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="240" y="-290"/></Offset></Anchor></Anchors>
+					<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="244" y="-262"/></Offset></Anchor></Anchors>
 				</FontString>
 			</Layer>
 		</Layers>
@@ -336,14 +336,14 @@
 
 			<EditBox name="Atr_Starting_Discount" autoFocus="false" numeric="true" inherits="InputBoxTemplate">
 				<Size><AbsDimension x="24" y="20"/></Size>
-				<Anchors><Anchor point="TOPLEFT"><Offset x="210" y="-286"/></Anchor></Anchors>
+				<Anchors><Anchor point="TOPLEFT"><Offset x="210" y="-262"/></Anchor></Anchors>
 				<FontString inherits="ChatFontNormal" bytes="64"/>
 			</EditBox>
 
 	
 			<Button name="$parent_Reset" inherits="UIPanelButtonTemplate" text="Reset to Default">
 				<Size><AbsDimension x="150" y="22"/>	</Size>
-				<Anchors><Anchor point="BOTTOMLEFT"><Offset><AbsDimension x="20" y="15"/></Offset></Anchor></Anchors>
+				<Anchors><Anchor point="BOTTOMLEFT"><Offset><AbsDimension x="20" y="12"/></Offset></Anchor></Anchors>
 				<Scripts>
 					<OnClick>
 						Atr_ResetSavedVars();
@@ -659,26 +659,26 @@
 
 		<Frames>
 			<Button inherits="UIPanelButtonTemplate" text="Clear Scanning History">
-				<Size x="250" y="38"/>
-				<Anchors><Anchor point="CENTER"><Offset x="-150" y="40"/></Anchor></Anchors>
+				<Size x="165" y="34"/>
+				<Anchors><Anchor point="CENTER"><Offset x="-90" y="40"/></Anchor></Anchors>
 				<Scripts><OnClick function="Atr_OnClick_ClearHistory"/></Scripts>
 			</Button>
 
 			<Button inherits="UIPanelButtonTemplate" text="Clear Posting History">
-				<Size x="250" y="38"/>
-				<Anchors><Anchor point="CENTER"><Offset x="-150" y="0"/></Anchor></Anchors>
+				<Size x="165" y="34"/>
+				<Anchors><Anchor point="CENTER"><Offset x="-90" y="0"/></Anchor></Anchors>
 				<Scripts><OnClick function="Atr_OnClick_ClearPostHistory"/></Scripts>
 			</Button>
 
 			<Button inherits="UIPanelButtonTemplate" text="Clear Stacking Preferences">
-				<Size x="250" y="38"/>
-				<Anchors><Anchor point="CENTER"><Offset x="100" y="40"/></Anchor></Anchors>
+				<Size x="165" y="34"/>
+				<Anchors><Anchor point="CENTER"><Offset x="90" y="40"/></Anchor></Anchors>
 				<Scripts><OnClick function="Atr_OnClick_ClearStackPrefs"/></Scripts>
 			</Button>
 
 			<Button inherits="UIPanelButtonTemplate" text="Clear Shopping Lists">
-				<Size x="250" y="38"/>
-				<Anchors><Anchor point="CENTER"><Offset x="100" y="0"/></Anchor></Anchors>
+				<Size x="165" y="34"/>
+				<Anchors><Anchor point="CENTER"><Offset x="90" y="0"/></Anchor></Anchors>
 				<Scripts><OnClick function="Atr_OnClick_ClearShopLists"/></Scripts>
 			</Button>
 		</Frames>
@@ -843,17 +843,29 @@
 	</Button>
 
 	
-	<!-- Atr_ShpList_Edit_Frame -->
-    <Frame name="Atr_ShpList_Edit_Frame" frameStrata="DIALOG" inherits="Atr_OptionsPanelTemplate" parent="UIParent" enableMouse="true" hidden="true">
-        <Size x="900" y="600"/>
+<!-- Atr_ShpList_Edit_Frame -->
+    <Frame name="Atr_ShpList_Edit_Frame" frameStrata="DIALOG" parent="UIParent" enableMouse="true" movable="true" hidden="true">
+        <Size x="640" y="425"/>
         <Anchors>
             <Anchor point="CENTER"/>
         </Anchors>
-        <Backdrop edgeFile="Interface\DialogFrame\UI-DialogBox-Border" bgFile="Interface\ACHIEVEMENTFRAME\UI-Achievement-Parchment-Horizontal">
-            <EdgeInsets left="11" right="11" top="11" bottom="11"/>
-            <BackgroundInsets left="7" right="7" top="7" bottom="7"/>
+        <Backdrop edgeFile="Interface\Tooltips\UI-Tooltip-Border" bgFile="Interface\DialogFrame\UI-DialogBox-Background-Dark" tile="true">
+            <EdgeInsets left="10" right="10" top="10" bottom="10"/>
+            <BackgroundInsets left="3" right="3" top="3" bottom="3"/>
+            <TileSize><AbsValue val="16"/></TileSize>
+            <Color r="0.12" g="0.12" b="0.13" a="0.95"/>
+            <BorderColor r="0.55" g="0.55" b="0.58" a="1"/>
         </Backdrop>
 		<Scripts>
+			<OnLoad>
+				self:RegisterForDrag("LeftButton");
+			</OnLoad>
+			<OnDragStart>
+				self:StartMoving();
+			</OnDragStart>
+			<OnDragStop>
+				self:StopMovingOrSizing();
+			</OnDragStop>
 			<OnReceiveDrag>
 				Atr_ShplistInput_OnReceiveDrag(Atr_Shplist_Edit_NameField);
 			</OnReceiveDrag>
@@ -867,61 +879,60 @@
         <Layers>
 			<Layer level="BACKGROUND">
 				<FontString name="Atr_ShpList_Edit_Name" text="Edit" inherits="GameFontNormal">
-					<Anchors><Anchor point="TOP" y="-30"/></Anchors>
+					<Anchors><Anchor point="TOP" y="-14"/></Anchors>
 				</FontString>
-				<FontString name="Atr_ShpList_Explanation" inherits="GameFontHighlightSmall" spacing="4" justifyH="LEFT">
-					<Size x="120"/>
-					<Anchors><Anchor point="BOTTOMLEFT" x="30" y="80"/></Anchors>
+				<FontString name="Atr_ShpList_Explanation" inherits="GameFontHighlightSmall" spacing="2" justifyH="LEFT">
+					<Size x="560" y="28"/>
+					<Anchors><Anchor point="BOTTOMLEFT" x="22" y="72"/></Anchors>
 				</FontString>
 			</Layer>
 		</Layers>
 
 		<Frames>
 			<ScrollFrame name="$parentScrollFrame" inherits="UIPanelScrollFrameTemplate" enableMouse="true">
-				<Size x="700" y="250"/>	
 				<Anchors>
-					<Anchor point="TOPLEFT"><Offset x="50" y="-62"/></Anchor>
-					<Anchor point="BOTTOM"><Offset y="120"/></Anchor>
+					<Anchor point="TOPLEFT"><Offset x="24" y="-36"/></Anchor>
+					<Anchor point="BOTTOMRIGHT"><Offset x="-46" y="114"/></Anchor>
 				</Anchors>
 				<Backdrop bgFile="Interface\CharacterFrame\UI-Party-Background" tile="true">
-					<BackgroundInsets><AbsInset left="-20" right="-23" top="-3" bottom="-3"/></BackgroundInsets>
+					<BackgroundInsets><AbsInset left="-6" right="-24" top="-4" bottom="-4"/></BackgroundInsets>
 					<TileSize><AbsValue val="32"/></TileSize>
+					<Color r="0.08" g="0.08" b="0.09" a="0.95"/>
 				</Backdrop>
 				<Scripts>
+					<OnLoad>
+						local sb = _G[self:GetName().."ScrollBar"]
+						if sb then
+							local thumb = sb:GetThumbTexture()
+							for _, region in ipairs({sb:GetRegions()}) do
+								if region:GetObjectType() == "Texture" and region ~= thumb then
+									region:SetAlpha(0)
+								end
+							end
+							if thumb then
+								thumb:SetAlpha(1)
+							end
+							sb:SetBackdrop({
+								bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
+								edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+								tile = true,
+								tileSize = 16,
+								edgeSize = 10,
+								insets = { left = 3, right = 3, top = 14, bottom = 14 },
+							})
+							sb:SetBackdropColor(0.06, 0.06, 0.07, 0.9)
+							sb:SetBackdropBorderColor(0.45, 0.45, 0.48, 1)
+						end
+					</OnLoad>
 					<OnMouseDown>
 						Atr_ShpList_Edit_TXTBOX_List:SetFocus();
 					</OnMouseDown>
 				</Scripts>
-				<Layers>
-				    <Layer level="ARTWORK">
-				    	<!-- upper slider texture-->
-				        <Texture file="Interface\PaperDollInfoFrame\UI-Character-ScrollBar">
-				            <Size x="31" y="250"/>
-				            <Anchors><Anchor point="TOPRIGHT" x="29" y="3"/></Anchors>
-				            <TexCoords left="0" right="0.484375" top="0" bottom="1"/>
-				        </Texture>
-
-				        <!-- middle slider texture-->
-				        <Texture file="Interface\PaperDollInfoFrame\UI-Character-ScrollBar">
-				            <Size x="31" y="230"/>
-				            <Anchors><Anchor point="RIGHT" x="29" y="-3"/></Anchors>
-				            <TexCoords left="0" right="0.484375" top="0.2" bottom="1"/>
-				        </Texture>
-
-				        <!-- upper slider texture-->
-				        <Texture file="Interface\PaperDollInfoFrame\UI-Character-ScrollBar">
-				            <Size x="31" y="106"/>
-				            <Anchors><Anchor point="BOTTOMRIGHT" x="29" y="-3"/></Anchors>
-				            <TexCoords left="0.515625" right="1.0" top="0" bottom="0.4140625"/>
-				        </Texture>
-				    </Layer>
-				</Layers>
-		
 				<ScrollChild>
 					<EditBox name="Atr_ShpList_Edit_TXTBOX_List" multiLine="true" letters="4000" autoFocus="false">
-						<Size x="760" y="230" />	
+						<Size x="530" y="180" />
 						<Anchors>
-							<Anchor point="TOPLEFT"><Offset x="20" y="-50"/></Anchor>
+							<Anchor point="TOPLEFT"><Offset x="10" y="-10"/></Anchor>
 						</Anchors>
 						<Scripts>
 							<OnCursorChanged function="ScrollingEdit_OnCursorChanged"/>
@@ -937,24 +948,24 @@
 
 			<Button name="Atr_ShpList_BTN_Cancel" inherits="UIPanelButtonTemplate" text="CANCEL">
 				<Size x="100" y="22"/>
-				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-20" y="20"/></Anchor></Anchors>
+				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-20" y="14"/></Anchor></Anchors>
 				<Scripts><OnClick>self:GetParent():Hide()</OnClick></Scripts>
 			</Button>
 			<Button name="Atr_ShpList_BTN_Save" inherits="UIPanelButtonTemplate" text="SAVE" hidden="true">
 				<Size x="100" y="22"/>
-				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-125" y="20"/></Anchor></Anchors>
+				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-125" y="14"/></Anchor></Anchors>
 				<Scripts><OnClick>Atr_ShpList_Edit_Save()</OnClick></Scripts>
 			</Button>
 			<!-- import menu specific -->
 			<Button name="Atr_ShpList_Import_BTN_Save" inherits="UIPanelButtonTemplate" text="Import" hidden="true">
 				<Size x="100" y="22"/>
-				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-125" y="20"/></Anchor></Anchors>
+				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-125" y="14"/></Anchor></Anchors>
 				<Scripts><OnClick>Atr_ShpList_Edit_ImportSave()</OnClick></Scripts>
 			</Button>
 
 			<Button name="Atr_ShpList_Import_BTN_SelectAll" inherits="UIPanelButtonTemplate" text="Select All" hidden="true">
 				<Size x="100" y="22"/>
-				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-125" y="20"/></Anchor></Anchors>
+				<Anchors><Anchor point="BOTTOMRIGHT"><Offset x="-125" y="14"/></Anchor></Anchors>
 				<Scripts><OnClick>Atr_ShpList_Edit_TXTBOX_List:SetFocus(); Atr_ShpList_Edit_TXTBOX_List:HighlightText()</OnClick></Scripts>
 			</Button>
 			<!-- /import menu specific -->
@@ -963,6 +974,10 @@
             <EditBox name="Atr_Shplist_Edit_NameField" multiLine="false" letters="70" autoFocus="true" inherits="InputBoxTemplate">
                 <Size x="220" y="22"/>
 			<Scripts>
+				<OnEscapePressed>
+					self:ClearFocus();
+					Atr_ShpList_Edit_Frame:Hide();
+				</OnEscapePressed>
 				<OnReceiveDrag>
 					Atr_ShplistInput_OnReceiveDrag(self);
 				</OnReceiveDrag>
@@ -973,7 +988,7 @@
 				</OnMouseUp>
 			</Scripts>
                 <Anchors>
-                    <Anchor point="TOPLEFT" relativeTo="$parentScrollFrame" relativePoint="BOTTOMLEFT" x="-15" y="-50"/>
+                    <Anchor point="TOPLEFT" relativeTo="Atr_ShpList_Explanation" relativePoint="BOTTOMLEFT" x="4" y="-8"/>
                 </Anchors>
                 <FontString inherits="GameFontHighlightSmall"/>
             </EditBox> 
@@ -983,7 +998,7 @@
                 <Size x="20" y="20"/>
                 <Anchors>
                     <Anchor point="LEFT" relativeTo="Atr_Shplist_Edit_NameField" relativePoint="RIGHT">
-                        <Offset x="5" y="0"/>
+                        <Offset x="6" y="0"/>
                     </Anchor>
                 </Anchors>
 				<NormalTexture file="Interface\Buttons\UI-PlusButton-Up"/>
@@ -1079,9 +1094,14 @@
 
 		<Layers>
 			<Layer level="BACKGROUND">
-				<FontString text="Author:  Zirco (Thunderhorn US)" inherits="GameFontDisableSmall" justifyH="LEFT" justifyV="TOP">
+
+
+
+				<FontString name="AuctionatorAuthorText" text="Author:  Zirco (Thunderhorn US)" inherits="GameFontDisableSmall" justifyH="LEFT" justifyV="TOP">
 					<Anchors><Anchor point="BOTTOMLEFT"><Offset><AbsDimension x="30" y="35"/></Offset></Anchor></Anchors>
 				</FontString>
+
+
 				<FontString name="AuctionatorVersionText" inherits="GameFontDisableSmall" justifyH="LEFT" justifyV="TOP">
 					<Anchors><Anchor point="BOTTOMLEFT"><Offset><AbsDimension x="30" y="20"/></Offset></Anchor></Anchors>
 				</FontString>
