@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: Auctionator
-## Version: 3.1.5
+## Title: AuctionatorPlus-Enhanced## Title: Auctionator
+## Version: 3.1.5 (backport 3.3.5a - v1.0)
 ## Author: Zirco
 ## X-Website: http://auctionator-addon.com
 ## X-Localizations: enUS, deDE, ruRU, svSE, frFR, esES, zhTW
@@ -9,11 +9,11 @@
 ## SavedVariables: AUCTIONATOR_SAVEDVARS, AUCTIONATOR_PRICING_HISTORY, AUCTIONATOR_SHOPPING_LISTS, AUCTIONATOR_PRICE_DATABASE, AUCTIONATOR_LAST_SCAN_TIME, AUCTIONATOR_TOONS, AUCTIONATOR_STACKING_PREFS, AUCTIONATOR_SCAN_MINLEVEL, AUCTIONATOR_DB_MAXITEM_AGE, AUCTIONATOR_DB_MAXHIST_AGE, AUCTIONATOR_DB_MAXHIST_DAYS, AUCTIONATOR_DC_PAUSE, AUCTIONATOR_DE_DATA, AUCTIONATOR_DE_DATA_BAK
 
 Locales\enUS.lua
+Locales\esES.lua
 Locales\deDE.lua
 Locales\ruRU.lua
 Locales\frFR.lua
 Locales\svSE.lua
-Locales\esES.lua
 Locales\zhTW.lua
 
 zcUtils.lua
