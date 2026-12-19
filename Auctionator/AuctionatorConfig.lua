@@ -75,7 +75,8 @@ end
 function Atr_SetupOptionsFrame()
 
 	local expText = "<html><body>"
-					.."<p>"..ZT("The latest information on Auctionator can be found at").." auctionator-addon.com.".."</p>"
+--					.."<p>"..ZT("The latest information on Auctionator can be found at").." auctionator-addon.com.".."</p>"
+					.."<p>"..ZT("The latest information on Auctionator can be found at").."<br/>github.com/MrJustMe/AuctionatorPlus-Enhanced.</p>"
 					.."<p><br/>"
 					..ZT("MoP disenchanting data courtesy of the Norganna's AddOns (the Auctioneer folks)")
 					.."</p>"
