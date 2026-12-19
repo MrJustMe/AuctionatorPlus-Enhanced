@@ -1,5 +1,41 @@
 # Auctionator+ (3.3.5a) — Changelog
 
+## v1.1 (2026-12-19)
+
+### English
+- **Bug Fix (`Auctionator.lua`):** Prevented `Atr_Recommend_Text` from displaying the literal `"nil"` string inside `Atr_Main_Panel` when dragging soulbound or rejected items into the Sell tab slot.
+  - In `Atr_OnDropItem`, guarded `Atr_ShowItemNameAndTexture` with `GetAuctionSellItemInfo()` and a valid `gCurrentPane.activeScan` check.
+  - In `Atr_ShowItemNameAndTexture`, added an early return if `itemName` is `nil` or empty.
+- **Version Checking (`Auctionator.lua`):**
+  - Added `Atr_ParseForkVersion` to parse and numerically compare `major`, `minor`, and `patch` segments from `3.1.5 (backport 3.3.5a - vX.Y.Z)` strings and simple `vX.Y.Z` formats.
+  - Updated `CheckVersion` to avoid lexicographical comparisons and ignore invalid version strings.
+  - Isolated version requests/responses (`VREQ_` and `V_`) under the `ATRPE` prefix in `Atr_OnChatMsgAddon` and `Atr_SendAddon_VREQ`, keeping `ATR` intact for shopping lists and `IREQ_`.
+  - Guarded `VREQ_sent` before checking the 5-second response window.
+  - Registered `ATRPE` alongside `ATR` in `Atr_OnPlayerEnteringWorld` (when `RegisterAddonMessagePrefix` is available).
+- **Manifest & Links (`Auctionator.toc`, `AuctionatorConfig.lua`, `esES.lua`):**
+  - Removed the duplicate `Title` variable in `Auctionator.toc`.
+  - Updated `X-Website` in `Auctionator.toc` to `https://github.com/MrJustMe/AuctionatorPlus-Enhanced`.
+  - Updated the link shown in the *About* panel (`AuctionatorConfig.lua`) to `github.com/MrJustMe/AuctionatorPlus-Enhanced.` with a `<br/>` line break to keep the intro text on top and the full URL below.
+  - Shortened the `The latest information on Auctionator can be found at` string in `esES.lua` (`Más información sobre Auctionator en:`) to prevent extra wrapping and overlap with the author and version lines, both with and without ElvUI.
+
+### Español
+- **Corrección (`Auctionator.lua`):** Se evitó que `Atr_Recommend_Text` mostrara la cadena literal `"nil"` en `Atr_Main_Panel` al intentar arrastrar objetos ligados al alma o rechazados por la ranura de venta en la pestaña Vender.
+  - En `Atr_OnDropItem`, se añade la comprobación de `GetAuctionSellItemInfo()` y del estado válido de `gCurrentPane.activeScan` antes de invocar `Atr_ShowItemNameAndTexture`.
+  - En `Atr_ShowItemNameAndTexture`, se añade una guarda con retorno temprano si `itemName` es `nil` o está vacío.
+- **Comprobación de versión (`Auctionator.lua`):**
+  - Añadido `Atr_ParseForkVersion` para extraer y comparar numéricamente los segmentos (`major`, `minor`, `patch`) de cadenas `3.1.5 (backport 3.3.5a - vX.Y.Z)` y formatos simples tipo `vX.Y.Z`.
+  - Actualizado `CheckVersion` para evitar comparaciones por texto y descartar cadenas sin versión válida.
+  - Aislado el intercambio de versión (`VREQ_` y `V_`) bajo el prefijo `ATRPE` en `Atr_OnChatMsgAddon` y `Atr_SendAddon_VREQ`, manteniendo `ATR` para listas de compras e `IREQ_`.
+  - Añadida comprobación segura de `VREQ_sent` antes de calcular el margen de 5 segundos.
+  - Registrado `ATRPE` junto con `ATR` en `Atr_OnPlayerEnteringWorld` (cuando exista `RegisterAddonMessagePrefix`).
+- **Manifiesto y enlaces (`Auctionator.toc`, `AuctionatorConfig.lua`, `esES.lua`):**
+  - Eliminada la variable duplicada `Title` en `Auctionator.toc`.
+  - Actualizada la URL de `X-Website` en `Auctionator.toc` a `https://github.com/MrJustMe/AuctionatorPlus-Enhanced`.
+  - Actualizado el enlace mostrado en el panel *Acerca de* (`AuctionatorConfig.lua`) a `github.com/MrJustMe/AuctionatorPlus-Enhanced.` con salto de línea `<br/>` para mantener el texto arriba y la dirección entera debajo.
+  - Acortada la cadena `The latest information on Auctionator can be found at` en `esES.lua` (`Más información sobre Auctionator en:`) para evitar saltos de línea adicionales y el solapamiento con los textos de autor y versión, tanto con ElvUI como sin él.
+
+---
+
 ## v1.0 (2026-12-15)
 *Fork based on / Fork basado en: AuctionatorPlus (3.3.5a)*
 
