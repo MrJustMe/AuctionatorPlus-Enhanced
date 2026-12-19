@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: AuctionatorPlus-Enhanced
-## Version: 3.1.5 (backport 3.3.5a - v1.0)
+## Version: 3.1.5 (backport 3.3.5a - v1.1)
 ## Author: Zirco
 ## X-Website: https://github.com/MrJustMe/AuctionatorPlus-Enhanced
 ## X-Localizations: enUS, deDE, ruRU, svSE, frFR, esES, zhTW
