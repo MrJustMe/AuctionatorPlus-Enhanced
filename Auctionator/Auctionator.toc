@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: AuctionatorPlus-Enhanced## Title: Auctionator
+## Title: AuctionatorPlus-Enhanced
 ## Version: 3.1.5 (backport 3.3.5a - v1.0)
 ## Author: Zirco
-## X-Website: http://auctionator-addon.com
+## X-Website: https://github.com/MrJustMe/AuctionatorPlus-Enhanced
 ## X-Localizations: enUS, deDE, ruRU, svSE, frFR, esES, zhTW
 ## Notes: A lightweight addon that makes it easy and fast to buy, sell and manage auctions
 ## SavedVariablesPerCharacter: AUCTIONATOR_SHOW_ST_PRICE, AUCTIONATOR_ENABLE_ALT, AUCTIONATOR_OPEN_FIRST, AUCTIONATOR_OPEN_BUY, AUCTIONATOR_OPEN_ALL_BAGS, AUCTIONATOR_DEF_DURATION, AUCTIONATOR_SHOW_TIPS, AUCTIONATOR_V_TIPS, AUCTIONATOR_A_TIPS, AUCTIONATOR_D_TIPS, AUCTIONATOR_SHIFT_TIPS, AUCTIONATOR_DE_DETAILS_TIPS, AUCTIONATOR_DEFTAB
