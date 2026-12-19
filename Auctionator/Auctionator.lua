@@ -324,19 +324,63 @@ local versionReminderCalled	= false;	-- make sure we don't bug user more than on
 
 -----------------------------------------
 
+local function Atr_ParseForkVersion (verString)
+	if (type (verString) ~= "string") then
+		return nil;
+	end
+
+	local verPart = verString:match ("backport%s+[^%-%)]+%-%s*v([%d%.]+)");
+	if (not verPart) then
+		verPart = verString:match ("^v?([%d%.]+)$");
+	end
+	if (not verPart) then
+		return nil;
+	end
+
+	local major, minor, patch = strsplit (".", verPart);
+	major = tonumber (major);
+	minor = tonumber (minor);
+	patch = tonumber (patch) or 0;
+
+	if (major == nil or minor == nil) then
+		return nil;
+	end
+
+	return major, minor, patch;
+end
+
+-----------------------------------------
+
 local function CheckVersion (verString)
 	
 	if (checkVerString == nil) then
 		checkVerString = AuctionatorVersion;
 	end
 	
-	local a,b,c = strsplit (".", verString);
+	local rMajor, rMinor, rPatch = Atr_ParseForkVersion (verString);
+	local cMajor, cMinor, cPatch = Atr_ParseForkVersion (checkVerString);
 
-	if (tonumber(a) == nil or tonumber(b) == nil or tonumber(c) == nil) then
+	if (rMajor == nil or cMajor == nil) then
 		return false;
 	end
-	
-	if (verString > checkVerString) then
+
+	if (rMajor ~= cMajor) then
+		if (rMajor > cMajor) then
+			checkVerString = verString;
+			return true;	-- out of date
+		end
+		return false;
+	end
+
+	if (rMinor ~= cMinor) then
+		if (rMinor > cMinor) then
+			checkVerString = verString;
+			return true;	-- out of date
+		end
+		return false;
+	end
+
+	if (rPatch > cPatch) then
 		checkVerString = verString;
 		return true;	-- out of date
 	end
@@ -355,7 +399,6 @@ function Atr_VersionReminder ()
 end
 
 
-
 -----------------------------------------
 
 local VREQ_sent = 0;
@@ -370,7 +413,7 @@ function Atr_SendAddon_VREQ (type, target)
 		zz ("sending vreq to", type)
 	end
 	
-	SendAddonMessage ("ATR", "VREQ_"..AuctionatorVersion, type, target);
+	SendAddonMessage ("ATRPE", "VREQ_"..AuctionatorVersion, type, target);
 	
 end
 
@@ -381,26 +424,12 @@ function Atr_OnChatMsgAddon (...)
 	local	prefix, msg, distribution, sender = ...;
 	
 
-	if (prefix == "ATR") then
-	
-		local s = string.format ("%s %s |cff88ffff %s |cffffffaa %s|r", prefix, distribution, sender, msg);
-		
-		if (gAtr_echoAddonChat) then
-			zz (s);
-		end
-		
+	if (prefix == "ATRPE") then
 		if (zc.StringStartsWith (msg, "VREQ_")) then
-			SendAddonMessage ("ATR", "V_"..AuctionatorVersion, "WHISPER", sender);
-		end
-		
-		if (zc.StringStartsWith (msg, "IREQ_")) then
-			collectgarbage  ("collect");
-			UpdateAddOnMemoryUsage();
-			local mem  = math.floor(GetAddOnMemoryUsage("Auctionator"));
-			SendAddonMessage ("ATR", "I_"..Atr_GetDBsize().."_"..mem.."_"..#AUCTIONATOR_SHOPPING_LISTS.."_"..GetRealmFacInfoString(), "WHISPER", sender)
+			SendAddonMessage ("ATRPE", "V_"..AuctionatorVersion, "WHISPER", sender);
 		end
 
-		if (zc.StringStartsWith (msg, "V_") and time() - VREQ_sent < 5) then
+		if (zc.StringStartsWith (msg, "V_") and VREQ_sent and time() - VREQ_sent < 5) then
 
 			local herVerString = string.sub (msg, 3);
 		--	zc.md ("version found:", herVerString, "   ", sender, "     response time:", time() - VREQ_sent);
@@ -411,6 +440,22 @@ function Atr_OnChatMsgAddon (...)
 		end
 	end
 
+	if (prefix == "ATR") then
+	
+		local s = string.format ("%s %s |cff88ffff %s |cffffffaa %s|r", prefix, distribution, sender, msg);
+		
+		if (gAtr_echoAddonChat) then
+			zz (s);
+		end
+		
+		if (zc.StringStartsWith (msg, "IREQ_")) then
+			collectgarbage  ("collect");
+			UpdateAddOnMemoryUsage();
+			local mem  = math.floor(GetAddOnMemoryUsage("Auctionator"));
+			SendAddonMessage ("ATR", "I_"..Atr_GetDBsize().."_"..mem.."_"..#AUCTIONATOR_SHOPPING_LISTS.."_"..GetRealmFacInfoString(), "WHISPER", sender)
+		end
+	end
+
 	Atr_OnChatMsgAddon_ShoppingListCmds (prefix, msg, distribution, sender)
 
 	if (Atr_OnChatMsgAddon_Dev) then
@@ -418,7 +463,6 @@ function Atr_OnChatMsgAddon (...)
 	end
 	
 end
-
 
 -----------------------------------------
 
@@ -773,9 +817,6 @@ function Atr_InitScanDB()
 		temp = {};
 	end
 
-	
-	
-	
 	if (AUCTIONATOR_PRICE_DATABASE and AUCTIONATOR_PRICE_DATABASE["__dbversion"] == 2) then		-- migrate version 2 to version 3
 
 		local temp_price_db = {};
@@ -990,8 +1031,6 @@ function Atr_OnAddonLoaded(...)
 end
 
 
-
-
 -----------------------------------------
 function Atr_OnPlayerEnteringWorld()
 
@@ -1000,6 +1039,7 @@ function Atr_OnPlayerEnteringWorld()
 	
 	if (RegisterAddonMessagePrefix) then
 		RegisterAddonMessagePrefix ("ATR")
+		RegisterAddonMessagePrefix ("ATRPE")
 	end
 	
 --	Atr_MakeOptionsFrameOpaque();
@@ -1343,7 +1383,6 @@ function Atr_FindTabIndex (whichTab)
 end
 
 
-
 -----------------------------------------
 
 
@@ -1601,9 +1640,12 @@ function Atr_OnDropItem (self, button)
 
 	Atr_ClickAuctionSellItemButton (self, button);
 	ClearCursor();
-	
-	-- force show item on drop so item appears right away not after first scan result
-	Atr_ShowItemNameAndTexture (gCurrentPane.activeScan.itemName);
+
+	local auctionItemName = GetAuctionSellItemInfo(); --
+	if (auctionItemName and gCurrentPane.activeScan and not gCurrentPane.activeScan:IsNil()) then
+		-- force show item on drop so item appears right away not after first scan result
+		Atr_ShowItemNameAndTexture (gCurrentPane.activeScan.itemName);
+	end
 end
 
 -----------------------------------------
@@ -1679,8 +1721,6 @@ function Atr_ContainerFrameItemButton_OnModifiedClick (self, button)
 	
 	return auctionator_orig_ContainerFrameItemButton_OnModifiedClick (self, button);
 end
-
-
 
 
 -----------------------------------------
@@ -1957,8 +1997,6 @@ function auctionator_ChatFrame_OnEvent(self, event, ...)
 end
 
 
-
-
 -----------------------------------------
 
 function auctionator_CanShowRightUIPanel(frame)
@@ -2028,8 +2066,6 @@ function Atr_ShowElems (tt)
 		x:Show();
 	end
 end
-
-
 
 
 -----------------------------------------
@@ -2229,6 +2265,10 @@ function Atr_ShowItemNameAndTexture(itemName)
 		itemName = scn.itemName;
 	end
 
+	if (not itemName or itemName == "") then
+		return;
+	end
+
 	Atr_Recommend_Text:Show ()
 	Atr_Recommend_Text:SetText (color..itemName)
 
@@ -2236,7 +2276,6 @@ function Atr_ShowItemNameAndTexture(itemName)
 		Atr_SetTextureButton ("Atr_RecommendItem_Tex", 1, scn.itemLink)
 	end
 end
-
 
 
 -----------------------------------------
@@ -2487,8 +2526,6 @@ function Atr_GetMostRecentSale (itemName)
 	return recentPrice;
 
 end
-
-
 
 
 -----------------------------------------
@@ -2843,7 +2880,6 @@ function Atr_HideAllDialogs()
 end
 
 
-
 -----------------------------------------
 
 local function Bump_MaxButton_Hack()
@@ -3048,9 +3084,7 @@ function Atr_OnNewAuctionUpdate()
 		Atr_ResetDuration();
 	end
 	
-	
-	
-	
+
 	Atr_ItemsOwned_Text:SetText (ZT("Items owned:").." "..gSellPane.totalItems);
 	
 	local maxAuctions = 1;
@@ -3656,8 +3690,6 @@ function Atr_ShowLineTooltip (self)
 end
 
 
-
-
 -----------------------------------------
 
 function Atr_HideLineTooltip (self)
@@ -4120,8 +4152,6 @@ function Atr_HighlightEntry(entryIndex)
 end
 
 
-
-
 -----------------------------------------
 
 function Atr_EntryOnClick(entry)
@@ -4509,7 +4539,6 @@ function Atr_GetSellStacking (itemLink, numDragged, numTotal)
 end
 
 
-
 -----------------------------------------
 
 local gInitial_NumStacks;
@@ -4539,7 +4568,7 @@ function Atr_Memorize_Stacking_If ()
 	local newNumStacks = Atr_Batch_NumAuctions:GetNumber();
 	local newStackSize = tonumber (Atr_StackSize());
 	
---zz (gInitial_NumStacks, newNumStacks, gInitial_StackSize, newStackSize)	
+--	zz (gInitial_NumStacks, newNumStacks, gInitial_StackSize, newStackSize)	
 
 	local stackSizeChanged = (tonumber (gInitial_StackSize) ~= newStackSize);
 
@@ -4564,8 +4593,6 @@ function Atr_Memorize_Stacking_If ()
 		end
 	end
 end
-
-
 
 
 -----------------------------------------
@@ -4781,7 +4808,6 @@ function Atr_BuildGlobalHistoryList()
 end
 
 
-
 -----------------------------------------
 
 function Atr_FindHListIndexByLink (itemLink)
@@ -4856,7 +4882,6 @@ function Atr_CheckingActive_Finish()
 	Atr_CheckActiveButton:SetText(ZT("Check for Undercuts"));
 
 end
-
 
 
 -----------------------------------------
@@ -5278,7 +5303,6 @@ function Atr_Error_Display (errmsg)
 		return;
 	end
 end
-
 
 
 -----------------------------------------
