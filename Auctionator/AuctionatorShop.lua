@@ -981,7 +981,8 @@ function Atr_Adv_Search_Do()
 		searchText = searchText.."/"
 	end
 	
-	if (itemRarity ~= nil) then searchText = itemRarity.."/"..searchText end
+	--if (itemRarity ~= nil) then searchText = itemRarity.."/"..searchText end
+	if (itemRarity ~= nil) then searchText = ZT(itemRarity).."/"..searchText end
 	
 	Atr_SetSearchText(searchText);
 
