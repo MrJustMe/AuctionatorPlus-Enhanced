@@ -696,9 +696,9 @@ end
 
 function Atr_ItemRariryText2QualityIndex(itemRarity)
 
-	local Rarity2Quality = {[0] = "Poor", [1] = "Common", [2] = "Uncommon",[3] = "Rare", [4] = "Epic"}
+	local Rarity2Quality = {[0] = "Poor", [1] = "Common", [2] = "Uncommon", [3] = "Rare", [4] = "Epic"}
 	for RarityIndex, RariryString in pairs(Rarity2Quality) do
-		if (zc.StringSame (RariryString, itemRarity)) then
+		if (zc.StringSame (RariryString, itemRarity) or zc.StringSame (ZT(RariryString), itemRarity)) then
 			return RarityIndex
 		end
 	end
