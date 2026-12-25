@@ -25,19 +25,20 @@
 	</Button>
 
 
-	<Frame name="Atr_Error_Frame" toplevel="true" parent="UIParent" enableMouse="true" frameStrata="FULLSCREEN_DIALOG" hidden="true">
+<Frame name="Atr_Error_Frame" toplevel="true" parent="UIParent" enableMouse="true" frameStrata="FULLSCREEN_DIALOG" hidden="true">
 		<Size><AbsDimension x="340" y="160" /></Size>		
 		<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="290" y="-190"/></Offset></Anchor></Anchors>
 	
-		<Backdrop bgFile="Interface\MERCHANTFRAME\UI-BuyBack-TopLeft" edgeFile="Interface\DialogFrame\UI-DialogBox-Border">
-			<BackgroundInsets><AbsInset left="2" right="0" top="2" bottom="2"/></BackgroundInsets>
-			<TileSize><AbsValue val="256"/></TileSize>
-			<EdgeSize><AbsValue val="32"/></EdgeSize>
+		<Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background-Dark" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+			<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+			<TileSize><AbsValue val="16"/></TileSize>
+			<EdgeSize><AbsValue val="16"/></EdgeSize>
 		</Backdrop>
 
 		<Scripts>
 			<OnLoad>
-				self:SetBackdropColor(0.3, 0.3, 0.7);
+				self:SetBackdropColor(0, 0, 0, 0.9);
+				self:SetBackdropBorderColor(0.35, 0.35, 0.35, 1);
 			</OnLoad>
 			<OnShow>
 				if (self.withMask) then
@@ -385,9 +386,9 @@
 					<Anchors><Anchor point="TOP"><Offset><AbsDimension x="8" y="-100"/></Offset></Anchor></Anchors>
 				</FontString>
 
-				<FontString name="AuctionatorMessage2Frame" inherits="GameFontNormalLeftOrange" justifyH="CENTER" justifyV="MIDDLE">
-					<Size><AbsDimension y="100"/></Size>
-					<Anchors><Anchor point="TOP"><Offset><AbsDimension x="8" y="-90"/></Offset></Anchor></Anchors>
+				<FontString name="AuctionatorMessage2Frame" inherits="GameFontNormalLeftOrange" justifyH="LEFT" justifyV="BOTTOM">
+					<Size><AbsDimension x="350" y="36"/></Size>
+					<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="78" y="-106"/></Offset></Anchor></Anchors>
 					<Font>
 						<Color r="0.1" g="1.0" b="0.1"/>
 					</Font>
@@ -963,10 +964,13 @@
 						<Scripts><OnClick>Atr_Onclick_Back()</OnClick></Scripts>
 					</Button>
 
-					<Button name="Atr_SaveThisList_Button" text="Save this Shopping List" inherits="Atr_SmallButtonTemplate"  hidden="true">
+					<Button name="Atr_SaveThisList_Button" inherits="Atr_SmallButtonTemplate"  hidden="true">
 						<Size><AbsDimension x="200" y="20"/></Size>
 						<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="8" y="8"/></Offset></Anchor></Anchors>
-						<Scripts><OnClick>Atr_Onclick_SaveTempList()</OnClick></Scripts>
+						<Scripts>
+							<OnLoad>self:SetText(ZT("Save this Shopping List"))</OnLoad>
+							<OnClick>Atr_Onclick_SaveTempList()</OnClick>
+						</Scripts>
 					</Button>
 
 					<Button name="Atr_Col1_Heading_Button" text="Lowest Price" inherits="Atr_Col_Heading_Template"  hidden="true">
