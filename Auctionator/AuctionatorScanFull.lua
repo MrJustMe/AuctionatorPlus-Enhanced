@@ -146,17 +146,17 @@ function Atr_FullScanFrameIdle()
 		QueryAuctionItems ("", nil, nil, 0, 0, 0, gSlowScanPage, false, -1)
 		gAtr_FullScanState = ATR_FS_SLOW_QUERY_SENT
 		if (gSlowScanTotalPages) then
-			statusText = string.format ("Page %s of %s", gSlowScanPage+1, gSlowScanTotalPages)
+			statusText = string.format (AtrL["Page %s of %s"], gSlowScanPage+1, gSlowScanTotalPages)
 		end
 	end
 		
-	if (gAtr_FullScanState == ATR_FS_STARTED)		then	statusText = "Waiting for auction data..."		end
-	if (gAtr_FullScanState == ATR_FS_UPDATING_DB)	then	statusText = "Updating database."			end
-	if (gAtr_FullScanState == ATR_FS_CLEANING_UP)	then	statusText = "Scan complete!"				end
+	if (gAtr_FullScanState == ATR_FS_STARTED)		then	statusText = AtrL["Waiting for auction data..."]		end
+	if (gAtr_FullScanState == ATR_FS_UPDATING_DB)	then	statusText = AtrL["Updating database."]			end
+	if (gAtr_FullScanState == ATR_FS_CLEANING_UP)	then	statusText = AtrL["Scan complete!"]				end
 	if (gAtr_FullScanState == ATR_FS_ANALYZING) 	then
-		statusText = "Analyzing data...";
+		statusText = AtrL["Analyzing data..."];
 		if (gFullScanPosition ~= nil and gGetAllNumBatchAuctions ~= nil) then
-			statusText = statusText..string.format(" %i out of %i chunks", gFullScanPosition / 1000, gGetAllNumBatchAuctions / 1000)
+			statusText = statusText..string.format(AtrL[" %i out of %i chunks"], gFullScanPosition / 1000, gGetAllNumBatchAuctions / 1000)
 		end		
 	end
 
@@ -354,6 +354,7 @@ function Atr_FullScanUpdateDB()
 
 	Atr_FullScanDone:Enable();
 	Atr_FullScanStatus:SetText ("");
+	Atr_ReloadUI:SetText(AtrL["Reload"]);
 	Atr_ReloadUI:Show();
 	
 	Atr_FSR_scanned_count:SetText	(gNumScanned);
@@ -501,7 +502,8 @@ end
 function Atr_FullScanMoreDetails ()
 
 	zc.msg (" ");
-	zc.msg_anm (ZT("Auctions scanned")..": |cffffffff", gScanDetails.numBatchAuctions, " |r("..gScanDetails.totalItems, "items) ", "time: ", Atr_FullScan_GetDurString());
+	--zc.msg_anm (ZT("Auctions scanned")..": |cffffffff", gScanDetails.numBatchAuctions, " |r("..gScanDetails.totalItems, "items) ", "time: ", Atr_FullScan_GetDurString());
+	zc.msg_anm (ZT("Auctions scanned")..": |cffffffff", gScanDetails.numBatchAuctions, " |r("..gScanDetails.totalItems, AtrL["items"]..") ", AtrL["time:"].." ", Atr_FullScan_GetDurString());
 	zc.msg_anm ("|cffa335ee   "..ZT("Epic items")..": |r",		gScanDetails.numEachQual[5]..GetIgnoredString(5));
 	zc.msg_anm ("|cff0070dd   "..ZT("Rare items")..": |r",		gScanDetails.numEachQual[4]..GetIgnoredString(4));
 	zc.msg_anm ("|cff1eff00   "..ZT("Uncommon items")..": |r",	gScanDetails.numEachQual[3]..GetIgnoredString(3));
