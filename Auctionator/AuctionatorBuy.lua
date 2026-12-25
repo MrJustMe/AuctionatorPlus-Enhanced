@@ -130,7 +130,8 @@ function Atr_Buy1_Onclick ()
 	
 	Atr_Set_BuyConfirm_Progress();
 	
-	Atr_Buy_Confirm_OKBut:SetText ("Buy")
+	--Atr_Buy_Confirm_OKBut:SetText ("Buy")
+	Atr_Buy_Confirm_OKBut:SetText (ZT("Buy"))
 	--Atr_Buy_Confirm_OKBut:SetText (ZT("Buy One"))
 	Atr_Buy_Confirm_OKBut:Disable();
 	Atr_Buy_Confirm_CancelBut:SetText (ZT("Cancel"))
@@ -292,7 +293,7 @@ function Atr_Buy_CheckForMatches ()
 	if (numMatches > 0) then		-- update the confirmation screen
 	
 		Atr_Buy_Confirm_OKBut:Enable();
-		Atr_Buy_Confirm_OKBut:SetText ("Buy")
+		Atr_Buy_Confirm_OKBut:SetText (ZT("Buy"))
 
 		if (gAtr_Buy_NumUserWants ~= -1) then	
 			Atr_Set_BuyConfirm_Progress()
