@@ -1,3 +1,5 @@
+--Localization.enUS.lua rev. 1.2 by Elfindor (aka JustMe. MrJustMe on GitHub)
+
 function AtrBuildLTable_esES ()
 
 AtrL = {};
@@ -242,7 +244,6 @@ AtrL["New Shopping List"] = ""
 AtrL["Really delete the shopping list?%s"] = ""
 AtrL["Rename"] = ""
 AtrL["Shopping Lists"] = ""
---AtrL["SHPLIST_EDIT_EXPLANATION"] = "You can type or edit the list above manually |cff0055ffor drag an item \ninto this window and use the|r |cffff0000[+]|r |cff0055ffbutton to add them to your shopping list|r"
 AtrL["SHPLIST_EDIT_EXPLANATION"] = "You can type or edit the list above manually |cffff7f00or drag an item \ninto this window and use the|r |cffff0000[+]|r |cffff7f00button to add them to your shopping list|r"
 
 --submenu: Database
@@ -281,6 +282,9 @@ AtrL["Chinese/Taiwan translation courtesy of %s"] = ""
 
 
 --Lost or missing keys (parte 2)
+AtrL["%d auctions created for %s"] = ""
+AtrL["When the Auction House is open\nclicking this button tells Auctionator\nto scan for the item and all its reagents."] = ""
+
 --Buy
 AtrL["Add Item"] = ""
 AtrL["Remove Item"] = ""
@@ -322,12 +326,26 @@ AtrL["Scanning auctions: page %d of %.0f"] = "Buscando subastas: página %d de %
 AtrL["About Auctionator"] = "Acerca de Auctionator"
 
 --Full Scan
+AtrL["items"] = ""
+AtrL["time:"] = ""
 AtrL["Items in database:"] = ""
 AtrL["Slow scan"] = ""
 AtrL["Warning:"] = ""
 AtrL["Blizzard server failed to return all items: "] = ""
 AtrL["You might want to try slow scanning."] = ""
 AtrL["The first part of this compound\n\nsearch is not a valid category."] = ""
+AtrL["Reload"] = ""
+AtrL["Page %s of %s"] = ""
+AtrL["Waiting for auction data..."] = ""
+AtrL["Updating database."] = ""
+AtrL["Scan complete!"] = ""
+AtrL["Analyzing data..."] = ""
+AtrL[" %i out of %i chunks"] = ""
+
+--Trade Skills
+AtrL["Scan Auctions"] = ""
+AtrL["Save this Shopping List"] = ""
+AtrL["For the 'Scan Auctions' button to work,\nthe Auction House must be open.\nWhen clicked, Auctionator will search\nfor the item and all of its reagents."] = ""
 
 --Date configuration
 AtrL["Sunday"] = ""

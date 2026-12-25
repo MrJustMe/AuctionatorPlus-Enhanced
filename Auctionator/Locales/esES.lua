@@ -1,4 +1,4 @@
---Localization.esES.lua rev. 1.1 for WoW 3.3.5a (Build 12340) by Elfindor (aka JustMe) on 2026/12/11
+--Localization.esES.lua rev. 1.2 by Elfindor (aka JustMe. MrJustMe on GitHub)
 
 function AtrBuildLTable_esES ()
 
@@ -244,7 +244,6 @@ AtrL["New Shopping List"] = "Nueva lista de compra"
 AtrL["Really delete the shopping list?%s"] = "¿Seguro que quieres eliminar la lista de compra?%s"
 AtrL["Rename"] = "Renombrar"
 AtrL["Shopping Lists"] = "Listas de compra"
---AtrL["SHPLIST_EDIT_EXPLANATION"] = "Puedes escribir o editar la lista de arriba manualmente |cff0055ffo arrastrar un objeto \na esta ventana y usar el botón|r |cffff0000[+]|r |cff0055ffpara añadirlos a tu lista de la compra|r"
 AtrL["SHPLIST_EDIT_EXPLANATION"] = "Puedes escribir o editar la lista de arriba manualmente |cffff7f00o arrastrar un objeto \na esta ventana y usar el botón|r |cffff0000[+]|r |cffff7f00para añadirlos a tu lista de la compra|r"
 
 --submenú: Base de datos
@@ -283,6 +282,9 @@ AtrL["Chinese/Taiwan translation courtesy of %s"] = "Traducción al chino/taiwan
 
 
 --Claves perdidas o faltantes (parte 2)
+AtrL["%d auctions created for %s"] = "%d subastas creadas para %s"
+AtrL["When the Auction House is open\nclicking this button tells Auctionator\nto scan for the item and all its reagents."] = "Con la Subasta abierta\neste botón indica a Auctionator\nque busque el objeto y sus componentes."
+
 --Comprar
 AtrL["Add Item"] = "Añad. obj."
 AtrL["Remove Item"] = "Quit. obj."
@@ -324,12 +326,26 @@ AtrL["Scanning auctions: page %d of %.0f"] = "Buscando subastas: página %d de %
 AtrL["About Auctionator"] = "Acerca de Auctionator"
 
 --Escaneo Completo
+AtrL["items"] = "objetos"
+AtrL["time:"] = "tiempo:"
 AtrL["Items in database:"] = "Objetos en la base de datos:"
 AtrL["Slow scan"] = "Escaneo lento"
 AtrL["Warning:"] = "Advertencia:"
 AtrL["Blizzard server failed to return all items: "] = "El servidor de Blizzard no pudo devolver todos los objetos: "
 AtrL["You might want to try slow scanning."] = "Quizás quieras probar el escaneo lento."
 AtrL["The first part of this compound\n\nsearch is not a valid category."] = "La primera parte de esta búsqueda\n\navanzada no es una categoría válida."
+AtrL["Reload"] = "Recargar"
+AtrL["Page %s of %s"] = "Página %s de %s"
+AtrL["Waiting for auction data..."] = "Esperando datos de subastas..."
+AtrL["Updating database."] = "Actualizando base de datos."
+AtrL["Scan complete!"] = "¡Escaneo completado!"
+AtrL["Analyzing data..."] = "Analizando datos..."
+AtrL[" %i out of %i chunks"] = " %i de %i bloques"
+
+--Ventana de profesiones
+AtrL["Scan Auctions"] = "Escanear Subastas"
+AtrL["Save this Shopping List"] = "Guardar esta lista de compra"
+AtrL["For the 'Scan Auctions' button to work,\nthe Auction House must be open.\nWhen clicked, Auctionator will search\nfor the item and all of its reagents."] = "Para que el botón 'Escanear Subastas' funcione,\nla Casa de Subastas debe estar abierta.\nAl hacer clic, Auctionator buscará el objeto\ny todos sus componentes."
 
 --Configuración de fecha
 AtrL["Sunday"] = "Domingo"
