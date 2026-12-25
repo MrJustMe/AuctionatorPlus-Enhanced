@@ -704,7 +704,8 @@ end
 local function Atr_OnClickTradeSkillButton()
 
 	if (not AuctionFrame or not AuctionFrame:IsShown()) then
-		Atr_Error_Display (ZT("When the Auction House is open\nclicking this button tells Auctionator\nto scan for the item and all its reagents."))
+--		Atr_Error_Display (ZT("When the Auction House is open\nclicking this button tells Auctionator\nto scan for the item and all its reagents."))
+		Atr_Error_Display (ZT("For the 'Scan Auctions' button to work,\nthe Auction House must be open.\nWhen clicked, Auctionator will search\nfor the item and all of its reagents."))
 		return
 	end
 
@@ -779,10 +780,16 @@ local function Atr_ModTradeSkillFrame()
 		-- button:SetWidth (288)
 		-- button:SetText("Scan AH for item and it's regeants")
 		
-		button:SetPoint("TOPRIGHT", TradeSkillDetailScrollChildFrame, "TOPRIGHT", -4, -4)
-		button:SetHeight (32)
-		button:SetWidth (96)
-		button:SetText("Scan AH")
+		button:ClearAllPoints()
+		if (TradeSkillSkillIcon) then
+			button:SetPoint("BOTTOMRIGHT", TradeSkillDetailScrollChildFrame, "TOPRIGHT", -4, 0)
+			button:SetPoint("BOTTOM", TradeSkillSkillIcon, "BOTTOM", 0, 0)
+		else
+			button:SetPoint("BOTTOMRIGHT", TradeSkillDetailScrollChildFrame, "TOPRIGHT", -4, -56)
+		end
+		button:SetHeight (20)
+		button:SetWidth (122)
+		button:SetText(ZT("Scan Auctions"))
 		button:SetNormalFontObject(_G["GameFontNormalSmall"])
 		button:SetHighlightFontObject(_G["GameFontNormalSmall"])
 		button:SetDisabledFontObject(_G["GameFontNormalSmall"])
