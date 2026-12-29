@@ -329,9 +329,10 @@ local function Atr_ParseForkVersion (verString)
 		return nil;
 	end
 
-	local verPart = verString:match ("backport%s+[^%-%)]+%-%s*v([%d%.]+)");
+	-- Acepta "3.1.5 (v1.3)", "3.1.5 (v1.3.0)" o "v1.3" / "v1.3.0"
+	local verPart = verString:match ("%(%s*[vV]([%d%.]+)%s*%)");
 	if (not verPart) then
-		verPart = verString:match ("^v?([%d%.]+)$");
+		verPart = verString:match ("^%s*[vV]([%d%.]+)%s*$");
 	end
 	if (not verPart) then
 		return nil;
