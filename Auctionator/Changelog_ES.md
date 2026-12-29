@@ -1,6 +1,15 @@
-# Auctionator+ (3.3.5a) — Registro de cambios
+# AuctionatorPlus-Enhanced (3.3.5a) — Registro de cambios
 
 > **Nota:** Este registro recoge los cambios documentados disponibles; pueden existir retoques menores o ajustes previos no detallados aquí.
+
+## v1.2.1 (2026-12-29)
+
+- **Metadatos y versión (`Auctionator.toc`):**
+  - Actualizada `## Version` a `3.1.5 (v1.2.1)` manteniendo el título `AuctionatorPlus-Enhanced`.
+- **Panel *Acerca de* y localización:**
+  - Actualizado el encabezado de la sección *About* a `Acerca de AuctionatorPlus-Enhanced`.
+- **Comprobación de versión (`Auctionator.lua`):**
+  - Refactorizada `Atr_ParseForkVersion` para eliminar la coincidencia con `backport`, extraer versiones con prefijo `v`/`V` entre paréntesis (ej. `3.1.5 (v1.2.1)`, `3.1.5 (v1.3)`, `3.1.5 (v1.3.0)`) o cadenas con prefijo `v`/`V` directa, y evitar falsos positivos con cadenas sin versión de fork.
 
 ## v1.2 (2026-12-25)
 
@@ -46,7 +55,7 @@
   - Eliminada la variable duplicada `Title` en `Auctionator.toc`.
   - Actualizada la URL de `X-Website` en `Auctionator.toc` a `https://github.com/MrJustMe/AuctionatorPlus-Enhanced`.
   - Actualizado el enlace mostrado en el panel *Acerca de* (`AuctionatorConfig.lua`) a `github.com/MrJustMe/AuctionatorPlus-Enhanced.` con salto de línea `<br/>` para mantener el texto arriba y la dirección entera debajo.
-  - Acortada la cadena `The latest information on Auctionator can be found at` en `esES.lua` (`Más información sobre Auctionator en:`) para evitar saltos de línea adicionales y el solapamiento con los textos de autor y versión, tanto con ElvUI como sin él.
+  - Acortada la cadena `The latest information on Auctionator can be found at` en `esES.lua` (`Más información sobre Auctionator en:`) para evitar saltos de línea adicionales y el solapamiento con los textos de autor y versión.
 
 ## v1.0 (2026-12-15)
 *Fork basado en: AuctionatorPlus (3.3.5a)*
