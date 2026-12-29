@@ -323,7 +323,7 @@ AtrL["Author:  Zirco (Thunderhorn US)"] = "Autor:  Zirco (Thunderhorn US)"
 AtrL["Scanning auctions for %s%s"] = "Buscando subastas para %s%s"
 AtrL[": page %d of %.0f"] = ": página %d de %.0f"
 AtrL["Scanning auctions: page %d of %.0f"] = "Buscando subastas: página %d de %.0f"
-AtrL["About Auctionator"] = "Acerca de Auctionator"
+AtrL["About Auctionator"] = "About AuctionatorPlus-Enhanced"
 
 --Full Scan
 AtrL["items"] = ""
